@@ -1,0 +1,34 @@
+# Multi-Earning Docker Image (Repocket + Proxyrack + Bitping)
+
+هذا المشروع يجمع ثلاث خدمات لربح المال السلبي (Passive Income) في صورة Docker واحدة لتسهيل تشغيلها على منصات مثل Railway.com.
+
+## الخدمات المشمولة:
+1. **Repocket**: مشاركة النطاق الترددي.
+2. **Proxyrack**: برنامج Peer Program.
+3. **Bitping**: مراقبة الشبكة.
+
+## كيفية الاستخدام:
+
+### 1. الرفع على DockerHub
+أولاً، ستحتاج لبناء الصورة ورفعها على حسابك في DockerHub:
+```bash
+docker build -t your-username/multi-earner:latest .
+docker push your-username/multi-earner:latest
+```
+
+### 2. التشغيل على Railway.com
+عند إنشاء مشروع جديد على Railway واختيار هذه الصورة، تأكد من إضافة متغيرات البيئة التالية:
+
+| المتغير | الوصف |
+| --- | --- |
+| `RP_EMAIL` | البريد الإلكتروني الخاص بـ Repocket |
+| `RP_API_KEY` | مفتاح API الخاص بـ Repocket |
+| `PROXYRACK_UUID` | معرف فريد لـ Proxyrack (يمكن تركه فارغاً وسيتم إنشاؤه تلقائياً) |
+| `PROXYRACK_API_KEY` | مفتاح API الخاص بـ Proxyrack (اختياري) |
+| `BITPING_EMAIL` | البريد الإلكتروني الخاص بـ Bitping |
+| `BITPING_PASSWORD` | كلمة مرور Bitping |
+
+## ملاحظات هامة:
+- تأكد من صحة بيانات تسجيل الدخول لكل خدمة لضمان عملها.
+- تستهلك هذه الخدمات موارد بسيطة من المعالج والذاكرة.
+- قد تتطلب بعض الخدمات وقتاً قصيراً للظهور كـ "نشطة" في لوحات التحكم الخاصة بها.
